@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contáctanos para consultas sobre el proyecto Aprendiendo C# de Ely Manuel Polanco Mendoza.">
+    <meta name="keywords" content="contacto, C#, Ely Polanco, UNPHU, programación web">
+    <meta name="author" content="Ely Manuel Polanco Mendoza">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Contacto — Aprendiendo C#">
+    <meta property="og:description" content="Envíanos un mensaje o síguenos en redes sociales.">
+    <meta property="og:type" content="website">
+    <title>Contacto — Aprendiendo C#</title>
+    <link rel="icon" type="image/png" href="images/csharp-logo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="images/csharp-logo.png" alt="Logo C#" width="28" height="28">
+            <span class="brand-text">Aprendiendo C#</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                <li class="nav-item"><a class="nav-link" href="enlaces.html">Recursos</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contactanos.html">Contacto</a></li>
+                <li class="nav-item ms-lg-2">
+                    <button class="btn btn-sm btn-outline-secondary" id="darkToggle" title="Cambiar modo">
+                        <i class="bi bi-moon-fill" id="darkIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div id="alertaContainer"></div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="section-title">Contáctanos</h1>
+            <p class="text-muted mb-5">¿Tienes preguntas sobre el proyecto o sobre C#? Escríbeme directamente.</p>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-semibold mb-4">Enviar un mensaje</h5>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">Nombre completo</label>
+                        <input type="text" class="form-control" placeholder="Tu nombre">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">Correo electrónico</label>
+                        <input type="email" class="form-control" placeholder="tucorreo@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">Asunto</label>
+                        <input type="text" class="form-control" placeholder="¿De qué se trata tu mensaje?">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-medium">Mensaje</label>
+                        <textarea class="form-control" rows="5" placeholder="Escribe tu consulta aquí..."></textarea>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="mailto:elymanuelpolanco9@gmail.com?subject=Consulta%20sobre%20C%23&body=Hola%20Ely%2C%20me%20pongo%20en%20contacto%20para..."
+                           class="btn btn-accent">
+                            <i class="bi bi-envelope-fill me-2"></i>Enviar por correo
+                        </a>
+                        <button class="btn btn-outline-secondary" id="btnMostrarAlerta">
+                            <i class="bi bi-send me-1"></i>Enviar (demo)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-5">
+                <div class="col-sm-6">
+                    <div class="card border h-100">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="contact-icon">
+                                    <i class="bi bi-envelope text-accent-i fs-4"></i>
+                                </div>
+                                <div>
+                                    <p class="small text-muted mb-0">Correo electrónico</p>
+                                    <a href="mailto:elymanuelpolanco9@gmail.com" class="text-accent-link small fw-semibold">
+                                        elymanuelpolanco9@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card border h-100">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="contact-icon">
+                                    <i class="bi bi-building text-accent-i fs-4"></i>
+                                </div>
+                                <div>
+                                    <p class="small text-muted mb-0">Universidad</p>
+                                    <span class="small fw-semibold">UNPHU — Santo Domingo, RD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="fw-semibold mb-3">Sígueme en redes sociales</h5>
+            <div class="d-flex flex-wrap gap-2 mb-5">
+                <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-outline-secondary social-btn">
+                    <i class="bi bi-github me-2"></i>GitHub
+                </a>
+                <a href="https://linkedin.com/" target="_blank" rel="noopener" class="btn btn-outline-secondary social-btn">
+                    <i class="bi bi-linkedin me-2"></i>LinkedIn
+                </a>
+                <a href="https://instagram.com/" target="_blank" rel="noopener" class="btn btn-outline-secondary social-btn">
+                    <i class="bi bi-instagram me-2"></i>Instagram
+                </a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener" class="btn btn-outline-secondary social-btn">
+                    <i class="bi bi-twitter-x me-2"></i>X / Twitter
+                </a>
+            </div>
+
+            <div class="card bg-section-alt border-0 p-4">
+                <h5 class="fw-semibold mb-2">Sobre este proyecto</h5>
+                <p class="text-muted small mb-0">Esta página fue desarrollada como segunda evaluación parcial de la asignatura Programación Web 1 de la Universidad Nacional Pedro Henríquez Ureña (UNPHU). El sitio fue construido con HTML5, CSS3, JavaScript y Bootstrap 5, y publicado en GitHub Pages.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPrivacidad" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="bi bi-shield-check me-2 text-accent-i"></i>Políticas de Privacidad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-muted">
+                <h6 class="fw-semibold text-body">1. Información recopilada</h6>
+                <p>Este sitio web es un proyecto educativo y no recopila datos personales de sus visitantes.</p>
+                <h6 class="fw-semibold text-body">2. Uso del correo electrónico</h6>
+                <p>El enlace de contacto <em>mailto</em> abre el cliente de correo del usuario. No almacenamos mensajes.</p>
+                <h6 class="fw-semibold text-body">3. Contenido de terceros</h6>
+                <p>Esta página incluye iframes de YouTube y Google Maps sujetos a las políticas de Google LLC.</p>
+                <h6 class="fw-semibold text-body">4. Propiedad intelectual</h6>
+                <p class="mb-0">Contenido creado con fines académicos por Ely Manuel Polanco Mendoza. El logo de C# pertenece a Microsoft.</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button class="btn btn-accent" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fixed-widget" id="fixedWidget">
+    <a href="#mainNav" data-bs-toggle="tooltip" title="Volver al inicio">
+        <img src="images/csharp-logo.png" alt="Arriba" width="32">
+    </a>
+</div>
+
+<footer class="py-4 border-top">
+    <div class="container">
+        <div class="row align-items-center gy-3">
+            <div class="col-md-4 d-flex align-items-center gap-2">
+                <img src="images/csharp-logo.png" alt="Logo" width="24">
+                <span class="small text-muted">Aprendiendo C# &copy; 2026</span>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="#" class="text-muted small" data-bs-toggle="modal" data-bs-target="#modalPrivacidad">Políticas de privacidad</a>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="social-links d-flex gap-3 justify-content-md-end justify-content-center">
+                    <a href="https://github.com/" target="_blank" rel="noopener" class="social-link" title="GitHub"><i class="bi bi-github fs-5"></i></a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+                    <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-link" title="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener" class="social-link" title="X / Twitter"><i class="bi bi-twitter-x fs-5"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col text-center text-muted small">
+                Ely Manuel Polanco Mendoza — Programación Web 1 — UNPHU
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

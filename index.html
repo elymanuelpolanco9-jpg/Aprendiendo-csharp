@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprende C# desde cero: tipos de datos, POO, herramientas y recursos para programar con el lenguaje de Microsoft.">
+    <meta name="keywords" content="C#, programación, .NET, POO, Visual Studio, aprender C sharp">
+    <meta name="author" content="Ely Manuel Polanco Mendoza">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Aprendiendo C# — Guía completa">
+    <meta property="og:description" content="Todo lo que necesitas para empezar con C#: conceptos, tipos de datos, herramientas y más.">
+    <meta property="og:type" content="website">
+    <title>Aprendiendo C# — Inicio</title>
+    <link rel="icon" type="image/png" href="images/csharp-logo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="images/csharp-logo.png" alt="Logo C#" width="28" height="28">
+            <span class="brand-text">Aprendiendo C#</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                <li class="nav-item"><a class="nav-link" href="enlaces.html">Recursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="contactanos.html">Contacto</a></li>
+                <li class="nav-item ms-lg-2">
+                    <button class="btn btn-sm btn-outline-secondary" id="darkToggle" title="Cambiar modo">
+                        <i class="bi bi-moon-fill" id="darkIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div id="alertaContainer"></div>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-6">
+                <span class="badge badge-accent mb-3">Programación Web 1 — UNPHU</span>
+                <h1 class="display-5 fw-bold mb-3">Domina C# desde <span class="text-accent">cero</span></h1>
+                <p class="lead-sub mb-4">Una guía práctica para aprender el lenguaje de programación de Microsoft: desde los tipos de datos básicos hasta la programación orientada a objetos.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#modalQueCsharp">
+                        <i class="bi bi-info-circle me-1"></i> ¿Qué es C#?
+                    </button>
+                    <button class="btn btn-outline-secondary" id="btnMostrarAlerta">
+                        <i class="bi bi-lightbulb me-1"></i> Dato curioso
+                    </button>
+                    <a href="noticias.html" class="btn btn-outline-accent">
+                        <i class="bi bi-newspaper me-1"></i> Ver noticias
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="images/hero.png" alt="C# Hero" class="img-fluid rounded hero-img">
+                <p class="text-muted small mt-2 mb-0">Multiplataforma con .NET 8 — Windows, Linux, macOS</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="modalQueCsharp" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title d-flex align-items-center gap-2">
+                    <img src="images/csharp-logo.png" width="22" alt=""> ¿Qué es C#?
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body pt-2">
+                <p>C# (pronunciado <em>C sharp</em>) es un lenguaje de programación moderno, orientado a objetos y con tipado estático, creado por Microsoft como parte de la plataforma .NET.</p>
+                <p>Se utiliza para construir:</p>
+                <ul>
+                    <li>Aplicaciones de escritorio con WPF o Windows Forms</li>
+                    <li>Videojuegos con el motor Unity</li>
+                    <li>APIs y servicios web con ASP.NET Core</li>
+                    <li>Aplicaciones móviles con .NET MAUI</li>
+                </ul>
+                <p class="mb-0 text-muted small">Versión actual: C# 12 con .NET 8 (lanzado en noviembre de 2023).</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button class="btn btn-accent" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5 bg-section-alt">
+    <div class="container">
+        <h2 class="section-title">Evolución de C#</h2>
+        <p class="text-muted mb-4">Desde su lanzamiento en 2002 hasta hoy, C# ha evolucionado constantemente.</p>
+        <div id="carruselVersiones" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carruselVersiones" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carruselVersiones" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carruselVersiones" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#carruselVersiones" data-bs-slide-to="3"></button>
+            </div>
+            <div class="carousel-inner rounded border overflow-hidden">
+                <div class="carousel-item active">
+                    <div class="carousel-slide d-flex flex-column justify-content-center align-items-center text-center px-5" style="background:#6b3fa0;">
+                        <h3 class="text-white fw-bold mb-2">C# 1.0 — 2002</h3>
+                        <p class="text-white mb-0 px-lg-5">Primera versión, lanzada junto con .NET Framework 1.0. Introdujo clases, interfaces, delegados, eventos y los tipos básicos del lenguaje.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-slide d-flex flex-column justify-content-center align-items-center text-center px-5" style="background:#4a2a72;">
+                        <h3 class="text-white fw-bold mb-2">C# 3.0 — 2007</h3>
+                        <p class="text-white mb-0 px-lg-5">Introdujo LINQ, expresiones lambda y tipos anónimos. Fue la versión que más mejoró la productividad del lenguaje hasta ese momento.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-slide d-flex flex-column justify-content-center align-items-center text-center px-5" style="background:#3a2158;">
+                        <h3 class="text-white fw-bold mb-2">C# 5.0 — 2012</h3>
+                        <p class="text-white mb-0 px-lg-5">Las palabras clave <code class="text-white">async</code> y <code class="text-white">await</code> llegaron en esta versión, haciendo la programación asíncrona simple y legible.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-slide d-flex flex-column justify-content-center align-items-center text-center px-5" style="background:#2b1a45;">
+                        <h3 class="text-white fw-bold mb-2">C# 12 — 2023</h3>
+                        <p class="text-white mb-0 px-lg-5">La versión más moderna trae constructores primarios en clases, alias de tipo y expresiones de colección mejoradas junto con .NET 8.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselVersiones" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselVersiones" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title">Tipos de datos fundamentales</h2>
+        <p class="text-muted mb-4">Conoce los tipos que usarás en prácticamente cualquier programa en C#.</p>
+
+        <h5 class="mb-2 fw-semibold">Tipos por valor (value types)</h5>
+        <ol class="mb-4">
+            <li><strong>int</strong> — Enteros de 32 bits: <code>int edad = 21;</code></li>
+            <li><strong>double</strong> — Decimales de 64 bits: <code>double precio = 9.99;</code></li>
+            <li><strong>bool</strong> — Verdadero/falso: <code>bool activo = true;</code></li>
+            <li><strong>char</strong> — Un carácter Unicode: <code>char letra = 'A';</code></li>
+            <li><strong>decimal</strong> — Alta precisión financiera: <code>decimal monto = 99.99m;</code></li>
+        </ol>
+
+        <h5 class="mb-2 fw-semibold">Tipos por referencia (reference types)</h5>
+        <ul class="mb-4">
+            <li><strong>string</strong> — Texto inmutable</li>
+            <li><strong>object</strong> — Tipo base de todo en C#</li>
+            <li><strong>Clases e interfaces</strong> definidas por el programador</li>
+            <li><strong>Arrays y colecciones</strong> como List, Dictionary, etc.</li>
+        </ul>
+
+        <div class="row g-3 mt-1">
+            <div class="col-sm-6 col-lg-3">
+                <div class="card-tipo card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-accent mb-2">int</span>
+                        <p class="small text-muted mb-1">Entero de 32 bits. Rango: −2,147,483,648 a 2,147,483,647.</p>
+                        <code class="small">int x = 100;</code>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card-tipo card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-accent mb-2">string</span>
+                        <p class="small text-muted mb-1">Cadena de texto. Inmutable, cualquier longitud.</p>
+                        <code class="small">string n = "Ely";</code>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card-tipo card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-accent mb-2">bool</span>
+                        <p class="small text-muted mb-1">Solo <code>true</code> o <code>false</code>. Esencial en condiciones.</p>
+                        <code class="small">bool ok = true;</code>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card-tipo card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-accent mb-2">var</span>
+                        <p class="small text-muted mb-1">Inferencia de tipo. El compilador lo detecta automáticamente.</p>
+                        <code class="small">var num = 42;</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-section-alt">
+    <div class="container">
+        <h2 class="section-title">Pilares de la POO en C#</h2>
+        <p class="text-muted mb-4">La Programación Orientada a Objetos es el corazón del lenguaje.</p>
+        <div class="accordion accordion-flush border rounded" id="acordionPOO">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pooEncap">
+                        <i class="bi bi-box-seam me-2 text-accent-i"></i> Encapsulamiento
+                    </button>
+                </h2>
+                <div id="pooEncap" class="accordion-collapse collapse show" data-bs-parent="#acordionPOO">
+                    <div class="accordion-body text-muted">
+                        Consiste en ocultar los detalles internos de una clase y exponer solo lo necesario. En C# se controla con <code>public</code>, <code>private</code>, <code>protected</code> e <code>internal</code>. Las propiedades con getters y setters son la forma más común de encapsular datos.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pooHerencia">
+                        <i class="bi bi-diagram-3 me-2 text-accent-i"></i> Herencia
+                    </button>
+                </h2>
+                <div id="pooHerencia" class="accordion-collapse collapse" data-bs-parent="#acordionPOO">
+                    <div class="accordion-body text-muted">
+                        Permite que una clase derive de otra reutilizando su código. Se usa el símbolo <code>:</code> para indicar la clase base: <code>class Perro : Animal</code>. C# solo admite herencia simple de clases, pero una clase puede implementar múltiples interfaces.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pooPolimorf">
+                        <i class="bi bi-shuffle me-2 text-accent-i"></i> Polimorfismo
+                    </button>
+                </h2>
+                <div id="pooPolimorf" class="accordion-collapse collapse" data-bs-parent="#acordionPOO">
+                    <div class="accordion-body text-muted">
+                        Distintos objetos responden al mismo mensaje de formas diferentes. Se implementa con métodos <code>virtual</code> en la clase base y <code>override</code> en las subclases. También se logra mediante interfaces.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pooAbstrac">
+                        <i class="bi bi-layers me-2 text-accent-i"></i> Abstracción
+                    </button>
+                </h2>
+                <div id="pooAbstrac" class="accordion-collapse collapse" data-bs-parent="#acordionPOO">
+                    <div class="accordion-body text-muted">
+                        Modelar solo las características relevantes de un objeto. En C# se implementa con clases abstractas (<code>abstract</code>) e interfaces (<code>interface</code>). Una clase abstracta no puede instanciarse directamente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtra">
+                <i class="bi bi-chevron-down me-1"></i> Leer más sobre POO
+            </button>
+            <div class="collapse mt-3" id="collapseExtra">
+                <div class="card card-body text-muted small">
+                    La programación orientada a objetos en C# sigue los cuatro principios clásicos: encapsulamiento, herencia, polimorfismo y abstracción. Dominar estos conceptos es esencial para trabajar con frameworks modernos como ASP.NET Core, Entity Framework o Unity, todos diseñados con POO como base.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title">Herramientas del ecosistema</h2>
+        <p class="text-muted mb-4">Pasa el cursor sobre cada tarjeta para ver la descripción completa.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="tool-card p-4 rounded border h-100">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <i class="bi bi-window-stack fs-3 text-accent-i"></i>
+                        <h5 class="mb-0">Visual Studio 2022</h5>
+                    </div>
+                    <p class="tool-desc text-muted small mb-0">IDE completo de Microsoft con IntelliSense avanzado, depurador integrado, herramientas de prueba y análisis de código. La edición Community es gratuita para estudiantes y proyectos personales.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tool-card p-4 rounded border h-100">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <i class="bi bi-terminal fs-3 text-accent-i"></i>
+                        <h5 class="mb-0">.NET SDK</h5>
+                    </div>
+                    <p class="tool-desc text-muted small mb-0">Conjunto de herramientas de línea de comandos para compilar, ejecutar y publicar aplicaciones C#. Disponible para Windows, macOS y Linux. Incluye el runtime y el compilador Roslyn.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tool-card p-4 rounded border h-100">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <i class="bi bi-git fs-3 text-accent-i"></i>
+                        <h5 class="mb-0">Git & GitHub</h5>
+                    </div>
+                    <p class="tool-desc text-muted small mb-0">Control de versiones esencial en cualquier proyecto. GitHub permite colaborar, revisar historial de cambios y publicar código abierto. Visual Studio tiene integración nativa con Git.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tool-card p-4 rounded border h-100">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <i class="bi bi-box fs-3 text-accent-i"></i>
+                        <h5 class="mb-0">NuGet</h5>
+                    </div>
+                    <p class="tool-desc text-muted small mb-0">Gestor de paquetes oficial de .NET. Permite agregar librerías de terceros como Newtonsoft.Json, Entity Framework o Dapper con un solo comando desde la consola o la interfaz de Visual Studio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="fixed-widget" id="fixedWidget" data-bs-toggle="tooltip" title="Volver al inicio">
+    <a href="#mainNav">
+        <img src="images/csharp-logo.png" alt="Volver arriba" width="32">
+    </a>
+</div>
+
+<div class="modal fade" id="modalPrivacidad" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="bi bi-shield-check me-2 text-accent-i"></i>Políticas de Privacidad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-muted">
+                <h6 class="fw-semibold text-body">1. Información recopilada</h6>
+                <p>Este sitio web es un proyecto educativo y no recopila datos personales de sus visitantes. No se utilizan cookies de seguimiento ni análisis de comportamiento.</p>
+                <h6 class="fw-semibold text-body">2. Uso del correo electrónico</h6>
+                <p>El enlace de contacto <em>mailto</em> abre el cliente de correo del usuario. No almacenamos ni procesamos los mensajes enviados a través de este medio.</p>
+                <h6 class="fw-semibold text-body">3. Contenido de terceros</h6>
+                <p>Esta página incluye iframes de YouTube y Google Maps. El uso de estos servicios está sujeto a las políticas de privacidad de Google LLC. Recomendamos revisar los términos en <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-accent-link">policies.google.com</a>.</p>
+                <h6 class="fw-semibold text-body">4. Propiedad intelectual</h6>
+                <p>Todo el contenido de texto fue creado con fines académicos por Ely Manuel Polanco Mendoza. El logo de C# pertenece a Microsoft Corporation.</p>
+                <h6 class="fw-semibold text-body">5. Cambios en esta política</h6>
+                <p class="mb-0">Al tratarse de un proyecto educativo estático, esta política no cambiará durante el ciclo académico 2025-2026.</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button class="btn btn-accent" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="py-4 border-top">
+    <div class="container">
+        <div class="row align-items-center gy-3">
+            <div class="col-md-4 d-flex align-items-center gap-2">
+                <img src="images/csharp-logo.png" alt="Logo" width="24">
+                <span class="small text-muted">Aprendiendo C# &copy; 2026</span>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="#" class="text-muted small" data-bs-toggle="modal" data-bs-target="#modalPrivacidad">Políticas de privacidad</a>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="social-links d-flex gap-3 justify-content-md-end justify-content-center">
+                    <a href="https://github.com/" target="_blank" rel="noopener" class="social-link" title="GitHub"><i class="bi bi-github fs-5"></i></a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+                    <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-link" title="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener" class="social-link" title="X / Twitter"><i class="bi bi-twitter-x fs-5"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col text-center text-muted small">
+                Ely Manuel Polanco Mendoza — Programación Web 1 — UNPHU
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
